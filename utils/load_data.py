@@ -30,6 +30,11 @@ def load_data(exclude_processes=None):
         process_names = [p for p in process_names if p not in exclude_processes]
     
     path_to_dataset = os.path.join(root_dir, "data")
+    if not os.path.isdir(path_to_dataset):
+        raise FileNotFoundError(
+            f"Dataset not found in {path_to_dataset}. Copy the data folder from "
+            "https://github.com/boschresearch/CNC_Machining into the repository root."
+        )
     
     X_data = []
     y_data = []

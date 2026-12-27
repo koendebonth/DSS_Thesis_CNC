@@ -181,6 +181,9 @@ logs/*
 
 export/*
 
+# Models saved by EXP1
+models/
+
 # macOS system files
 .DS_Store
 .AppleDouble

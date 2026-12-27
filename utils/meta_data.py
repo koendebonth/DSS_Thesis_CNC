@@ -5,6 +5,7 @@ import numpy as np
 import itertools
 
 # Constants
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLING_RATE = 2000  # Sampling rate in Hz for the measurements
 MACHINES = ["M01", "M02", "M03"]
 PROCESS_NAMES = ["OP00", "OP01", "OP02", "OP03", "OP04", "OP05", "OP06", 
@@ -18,9 +19,12 @@ def collect_file_metadata():
     Returns:
         pd.DataFrame: DataFrame containing metadata for all files
     """
-    # Get the current working directory
-    current_dir = os.getcwd()
-    path_to_dataset = os.path.join(current_dir, "data")
+    path_to_dataset = os.path.join(ROOT_DIR, "data")
+    if not os.path.isdir(path_to_dataset):
+        raise FileNotFoundError(
+            f"Dataset not found in {path_to_dataset}. Copy the data folder from "
+            "https://github.com/boschresearch/CNC_Machining into the repository root."
+        )
     
     # List to store metadata about each h5 file
     file_metadata = []
@@ -79,14 +83,13 @@ def main():
     df_measurement_files = collect_file_metadata()
     
     # Create export directory if it doesn't exist
-    current_dir = os.getcwd()
-    export_dir = os.path.join(current_dir, 'export')
+    export_dir = os.path.join(ROOT_DIR, 'export')
     if not os.path.exists(export_dir):
         os.makedirs(export_dir)
         print(f"Export directory created at: {export_dir}")
     
     # Export metadata to CSV
-    df_measurement_files.to_csv('export/measurement_files_metadata.csv', index=False)
+    df_measurement_files.to_csv(os.path.join(export_dir, 'measurement_files_metadata.csv'), index=False)
     print("Metadata successfully exported to CSV file.")
 
 if __name__ == "__main__":

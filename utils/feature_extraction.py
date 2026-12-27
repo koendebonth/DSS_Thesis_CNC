@@ -75,8 +75,12 @@ def transform_data(X_data, y_data,label_type='binary', include_metadata=False, w
         List containing signal data
     y_data : list
         List containing labels for each signal
+    label_type : str, default='binary'
+        'binary' if y_data already holds 0/1, 'string' if it holds full labels
+        such as 'M01_Aug_2019_OP07_000_good'
     include_metadata : bool, default=False
-        Whether to include metadata columns (machine, process) in output
+        Whether to include metadata columns (machine, process) in output;
+        requires label_type='string'
     wavelet : str, default='coif8'
         Wavelet to use for transform
     max_level : int, default=3
@@ -87,9 +91,11 @@ def transform_data(X_data, y_data,label_type='binary', include_metadata=False, w
     X : DataFrame
         Features dataframe (plus 'machine' and 'process' columns if include_metadata=True)
     y : Series
-        Labels series (1 for 'good', 0 for 'bad')
+        Labels series (0 for 'good', 1 for 'bad')
     """
     # Basic input validation
+    if include_metadata and label_type != "string":
+        raise ValueError("include_metadata=True requires label_type='string'")
     assert len(X_data) == len(y_data), "X_data and y_data must have the same length"
     for i, sample in enumerate(X_data):
         assert hasattr(sample, 'ndim') and sample.ndim == 2, f"Sample {i} is not a 2D array"
